@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддержка студентов - портал для студентов-сирот и малообеспеченных</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/image/favicon.ico" type="image/x-icon">
+
+
+
+    <style>
+    /* Базовые стили и сброс */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+        --primary-blue: #2c5aa0;
+        --light-blue: #e8f0fe;
+        --accent-green: #4caf50;
+        --dark-green: #388e3c;
+        --white: #ffffff;
+        --light-gray: #f8f9fa;
+        --medium-gray: #e9ecef;
+        --text-dark: #2d3748;
+        --text-light: #718096;
+        --border-color: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--white);
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Шапка сайта */
+    header {
+        background-color: var(--white);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+    }
+
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+    }
+
+    .logo-icon {
+        color: var(--primary-blue);
+        font-size: 32px;
+        transition: transform 0.3s;
+    }
+
+    .logo:hover .logo-icon {
+        transform: scale(1.1);
+    }
+
+    .logo-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-blue);
+        letter-spacing: -0.5px;
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s;
+        padding: 8px 0;
+        position: relative;
+        font-size: 16px;
+    }
+
+    .nav-menu a:hover {
+        color: var(--primary-blue);
+    }
+
+    .nav-menu a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-blue);
+        transition: width 0.3s;
+    }
+
+    .nav-menu a:hover::after {
+        width: 100%;
+    }
+
+    .auth-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-login {
+        background-color: transparent;
+        color: var(--primary-blue);
+        border: 2px solid var(--primary-blue);
+    }
+
+    .btn-register {
+        background-color: var(--primary-blue);
+        color: var(--white);
+        box-shadow: 0 4px 12px rgba(44, 90, 160, 0.2);
+    }
+
+    .btn-login:hover {
+        background-color: var(--light-blue);
+        transform: translateY(-2px);
+    }
+
+    .btn-register:hover {
+        background-color: #1e4a8a;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(44, 90, 160, 0.3);
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: var(--primary-blue);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+    .mobile-menu-btn:hover {
+        background-color: var(--light-blue);
+    }
+
+    /* Hero-секция */
+    .hero {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, #1e4a8a 100%);
+        color: var(--white);
+        padding: 100px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>');
+        background-size: cover;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+        line-height: 1.2;
+        position: relative;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 50px;
+        opacity: 0.95;
+        line-height: 1.6;
+        position: relative;
+    }
+
+    .quick-links {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .quick-link {
+        background-color: rgba(255, 255, 255, 0.15);
+        padding: 20px 30px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--white);
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        min-width: 200px;
+        justify-content: center;
+    }
+
+    .quick-link:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .quick-link i {
+        font-size: 20px;
+        opacity: 0.9;
+    }
+
+    /* Секция категорий */
+    .categories {
+        padding: 100px 0;
+        background-color: var(--light-gray);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+        font-size: 2.5rem;
+        color: var(--text-dark);
+        font-weight: 700;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--primary-blue);
+        margin: 20px auto 0;
+        border-radius: 2px;
+    }
+
+    .category-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+    }
+
+    .category-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        border: 1px solid var(--border-color);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .category-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-blue);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .category-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .category-icon {
+        font-size: 56px;
+        margin-bottom: 25px;
+        color: var(--primary-blue);
+        transition: transform 0.3s;
+    }
+
+    .category-card:hover .category-icon {
+        transform: scale(1.1);
+    }
+
+    .category-card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 18px;
+        color: var(--text-dark);
+        font-weight: 600;
+    }
+
+    .category-card p {
+        color: var(--text-light);
+        margin-bottom: 25px;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .category-btn {
+        background-color: var(--accent-green);
+        color: var(--white);
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .category-btn:hover {
+        background-color: var(--dark-green);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    /* Секция новостей */
+    .news {
+        padding: 100px 0;
+        background: var(--white);
+    }
+
+    .news-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 35px;
+    }
+
+    .news-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        border: 1px solid var(--border-color);
+    }
+
+    .news-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .news-image {
+        height: 220px;
+        background: linear-gradient(135deg, var(--primary-blue) 0%, #1e4a8a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 48px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .news-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23ffffff" opacity="0.1"><circle cx="50" cy="50" r="40"/></svg>');
+    }
+
+    .news-content {
+        padding: 30px;
+    }
+
+    .news-date {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        font-weight: 500;
+    }
+
+    .news-content h3 {
+        margin-bottom: 15px;
+        color: var(--text-dark);
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .news-content p {
+        color: var(--text-light);
+        margin-bottom: 20px;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .news-link {
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+
+    .news-link:hover {
+        gap: 12px;
+        color: #1e4a8a;
+    }
+
+    /* Футер */
+    footer {
+        background: linear-gradient(135deg, var(--text-dark) 0%, #1a202c 100%);
+        color: var(--white);
+        padding: 80px 0 30px;
+        position: relative;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-blue);
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 50px;
+        margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+        color: var(--white);
+        font-weight: 600;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary-blue);
+        border-radius: 2px;
+    }
+
+    .footer-column p {
+        color: #cbd5e0;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .footer-links {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: #cbd5e0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .footer-links a:hover {
+        color: var(--white);
+        transform: translateX(5px);
+    }
+
+    .footer-links i {
+        width: 16px;
+        opacity: 0.7;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: var(--white);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 18px;
+    }
+
+    .social-link:hover {
+        background-color: var(--primary-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #a0aec0;
+        font-size: 0.9rem;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1200px) {
+        .container {
+            max-width: 1000px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .nav-menu {
+            gap: 25px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .category-cards {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-btn {
+            display: block;
+        }
+        
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--white);
+            flex-direction: column;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            gap: 20px;
+            border-radius: 0 0 16px 16px;
+        }
+        
+        .nav-menu.active {
+            display: flex;
+        }
+        
+        .auth-buttons {
+            display: none;
+        }
+        
+        .hero {
+            padding: 80px 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        
+        .quick-links {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quick-link {
+            width: 100%;
+            max-width: 300px;
+            padding: 18px 25px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        
+        .news-cards {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero h1 {
+            font-size: 1.8rem;
+        }
+        
+        .hero p {
+            font-size: 1rem;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+        }
+        
+        .category-cards {
+            grid-template-columns: 1fr;
+        }
+        
+        .category-card {
+            padding: 30px 20px;
+        }
+        
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+        
+        .header-container {
+            padding: 12px 0;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+        }
+    }
+
+    /* Дополнительные улучшения */
+    .section-title {
+        background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-blue) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .news-image i {
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+
+    .quick-link i {
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+</style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping logo-icon"> </i>
+                <span class="logo-text">Qoldaý</span>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Льготы</a></li>
+                <li><a href="#">Пособия</a></li>
+                <li><a href="#">Гранты</a></li>
+                <li><a href="#">Юр. помощь</a></li>
+                <li><a href="#">Новости</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-login">Войти</button>
+                <button class="btn btn-register">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero-секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Поддержка студентов-сирот и малообеспеченных</h1>
+            <p>Мы помогаем получить все положенные льготы, пособия и гранты для успешного обучения в вузе</p>
+            <div class="quick-links">
+                <a href="#" class="quick-link">
+                    <i class="fas fa-percentage"></i>
+                    Льготы на обучение
+                </a>
+                <a href="#" class="quick-link">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Социальные пособия
+                </a>
+                <a href="#" class="quick-link">
+                    <i class="fas fa-graduation-cap"></i>
+                    Образовательные гранты
+                </a>
+                <a href="#" class="quick-link">
+                    <i class="fas fa-balance-scale"></i>
+                    Юридическая помощь
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция категорий -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Основные категории помощи</h2>
+            <div class="category-cards">
+                <div class="category-card">
+                    <i class="fas fa-percentage category-icon"></i>
+                    <h3>Льготы</h3>
+                    <p>Информация о всех доступных льготах для студентов-сирот и малообеспеченных</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-money-bill-wave category-icon"></i>
+                    <h3>Пособия</h3>
+                    <p>Полный перечень социальных выплат и порядок их оформления</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-graduation-cap category-icon"></i>
+                    <h3>Гранты</h3>
+                    <p>Образовательные гранты и стипендии для дополнительной поддержки</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-balance-scale category-icon"></i>
+                    <h3>Юридическая помощь</h3>
+                    <p>Бесплатная юридическая консультация и помощь в оформлении документов</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-money-bill-wave category-icon"></i>
+                    <h3>Питание</h3>
+                    <p>Льготы на питание в столовых вузов и программы социальной поддержки</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-money-bill-wave category-icon"></i>
+                    <h3>Жильё</h3>
+                    <p>Информация о предоставлении общежитий и субсидиях на проживание</p>
+                    <a href="#" class="category-btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция новостей -->
+    <section class="news">
+        <div class="container">
+            <h2 class="section-title">Последние новости и обновления</h2>
+            <div class="news-cards">
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">15 мая 2023</div>
+                        <h3>Изменения в порядке получения социальной стипендии</h3>
+                        <p>С 1 сентября вступают в силу новые правила оформления социальной стипендии для студентов-сирот.</p>
+                        <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">10 мая 2023</div>
+                        <h3>Юридические консультации каждую субботу</h3>
+                        <p>Теперь вы можете получить бесплатную юридическую консультацию по вопросам образования каждую субботу.</p>
+                        <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">5 мая 2023</div>
+                        <h3>Новые образовательные гранты от фонда "Будущее"</h3>
+                        <p>Фонд "Будущее" объявил о старте программы дополнительных грантов для студентов-сирот.</p>
+                        <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О портале</h3>
+                    <p>Мы помогаем студентам-сиротам и малообеспеченным студентам получить всю необходимую поддержку для успешного обучения в вузе.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Разделы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#">Льготы</a></li>
+                        <li><a href="#">Пособия</a></li>
+                        <li><a href="#">Гранты</a></li>
+                        <li><a href="#">Юридическая помощь</a></li>
+                        <li><a href="#">Новости</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> 8 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@studenthelp.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Студенческая, д. 15</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Портал поддержки студентов-сирот и малообеспеченных. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+// Мобильное меню
+document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+    document.querySelector('.nav-menu').classList.toggle('active');
+});
+
+// Закрытие меню при клике на ссылку
+document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.nav-menu').classList.remove('active');
+    });
+});
+
+// Система авторизации
+class AuthService {
+    constructor() {
+        this.apiBase = 'http://localhost:5000/api';
+        this.init();
+    }
+
+    init() {
+        this.addAuthStyles();
+        this.bindAuthButtons();
+        this.checkAuth();
+    }
+
+    addAuthStyles() {
+        const styles = `
+            .auth-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .auth-modal.active {
+                display: flex;
+            }
+
+            .auth-modal-content {
+                background: white;
+                padding: 40px;
+                border-radius: 15px;
+                width: 100%;
+                max-width: 450px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                position: relative;
+                animation: modalSlideIn 0.3s ease-out;
+            }
+
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .close-modal {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                font-size: 24px;
+                cursor: pointer;
+                color: #666;
+            }
+
+            .close-modal:hover {
+                color: #333;
+            }
+
+            .auth-modal-content h2 {
+                text-align: center;
+                margin-bottom: 30px;
+                color: #2c5aa0;
+                font-size: 1.8rem;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #f5f5f5;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #2c5aa0;
+            }
+
+            .auth-submit-btn {
+                width: 100%;
+                padding: 15px;
+                background: #2c5aa0;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+
+            .auth-submit-btn:hover {
+                background: #1e4a8a;
+            }
+
+            .auth-switch {
+                text-align: center;
+                margin-top: 25px;
+                color: #666;
+            }
+
+            .auth-switch a {
+                color: #2c5aa0;
+                text-decoration: none;
+                font-weight: 600;
+                margin-left: 5px;
+            }
+
+            .auth-switch a:hover {
+                text-decoration: underline;
+            }
+
+            .user-menu {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .user-greeting {
+                color: #333;
+                font-weight: 500;
+            }
+
+            .btn-logout {
+                padding: 8px 16px;
+                background: #f44336;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: 500;
+            }
+
+            .btn-logout:hover {
+                background: #d32f2f;
+            }
+
+            .name-fields {
+                display: flex;
+                gap: 15px;
+            }
+
+            .name-fields .form-group {
+                flex: 1;
+            }
+
+            @media (max-width: 576px) {
+                .auth-modal-content {
+                    margin: 20px;
+                    padding: 30px 25px;
+                }
+                .name-fields {
+                    flex-direction: column;
+                    gap: 0;
+                }
+            }
+        `;
+
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = styles;
+        document.head.appendChild(styleSheet);
+    }
+
+    bindAuthButtons() {
+        const authButtons = document.querySelector('.auth-buttons');
+        if (authButtons) {
+            authButtons.innerHTML = `
+                <button class="btn btn-login" id="loginBtn">Войти</button>
+                <button class="btn btn-register" id="registerBtn">Регистрация</button>
+            `;
+
+            document.getElementById('loginBtn').onclick = () => this.showAuthModal('login');
+            document.getElementById('registerBtn').onclick = () => this.showAuthModal('register');
+        }
+    }
+
+    showAuthModal(mode = 'login') {
+        const modalHtml = `
+            <div class="auth-modal active" id="authModal">
+                <div class="auth-modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>${mode === 'login' ? 'Вход в аккаунт' : 'Регистрация'}</h2>
+                    <form id="authForm">
+                        ${mode === 'register' ? `
+                            <div class="name-fields">
+                                <div class="form-group">
+                                    <input type="text" id="firstName" placeholder="Имя" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="lastName" placeholder="Фамилия" required>
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="password" placeholder="Пароль" required>
+                        </div>
+                        <button type="submit" class="auth-submit-btn">
+                            ${mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
+                        </button>
+                    </form>
+                    <p class="auth-switch">
+                        ${mode === 'login' ? 'Нет аккаунта?' : 'Уже есть аккаунт?'}
+                        <a href="#" class="switch-mode">
+                            ${mode === 'login' ? 'Зарегистрироваться' : 'Войти'}
+                        </a>
+                    </p>
+                </div>
+            </div>
+        `;
+
+        const existingModal = document.getElementById('authModal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+        const modal = document.getElementById('authModal');
+        const closeBtn = modal.querySelector('.close-modal');
+        const form = modal.querySelector('#authForm');
+        const switchLink = modal.querySelector('.switch-mode');
+
+        closeBtn.onclick = () => this.hideAuthModal();
+        modal.onclick = (e) => {
+            if (e.target === modal) this.hideAuthModal();
+        };
+
+        switchLink.onclick = (e) => {
+            e.preventDefault();
+            this.hideAuthModal();
+            setTimeout(() => {
+                this.showAuthModal(mode === 'login' ? 'register' : 'login');
+            }, 300);
+        };
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            await this.handleAuthSubmit(mode);
+        };
+
+        setTimeout(() => {
+            const firstInput = form.querySelector('input');
+            if (firstInput) firstInput.focus();
+        }, 100);
+    }
+
+    hideAuthModal() {
+        const modal = document.getElementById('authModal');
+        if (modal) {
+            modal.classList.remove('active');
+            setTimeout(() => modal.remove(), 300);
+        }
+    }
+
+    async handleAuthSubmit(mode) {
+        const formData = {
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+        };
+
+        if (mode === 'register') {
+            formData.name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:5000/api/${mode}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                if (result.token) {
+                    localStorage.setItem('token', result.token);
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                }
+                
+                this.updateUI(result.user);
+                this.hideAuthModal();
+                alert(`${mode === 'login' ? 'Вход выполнен' : 'Регистрация завершена'} успешно!`);
+            } else {
+                alert('Ошибка: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Auth error:', error);
+            alert('Ошибка соединения с сервером. Проверьте, запущен ли бэкенд.');
+        }
+    }
+
+    updateUI(user = null) {
+        const authButtons = document.querySelector('.auth-buttons');
+        
+        if (user) {
+            authButtons.innerHTML = `
+                <div class="user-menu">
+                    <span class="user-greeting">Привет, ${user.name}!</span>
+                    <button class="btn-logout" onclick="authService.logout()">Выйти</button>
+                </div>
+            `;
+        } else {
+            this.bindAuthButtons();
+        }
+    }
+
+    logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        this.updateUI();
+        alert('Вы успешно вышли из системы');
+    }
+
+    async checkAuth() {
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        
+        if (token && user) {
+            this.updateUI(user);
+        }
+    }
+}
+
+// Инициализация системы авторизации
+const authService = new AuthService();
+
+// Загрузка новостей с сервера
+async function loadNews() {
+    try {
+        const response = await fetch('http://localhost:5000/api/news');
+        const result = await response.json();
+        
+        if (result.success && result.news) {
+            const newsContainer = document.querySelector('.news-cards');
+            if (newsContainer) {
+                newsContainer.innerHTML = result.news.map(item => `
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">${item.date}</div>
+                            <h3>${item.title}</h3>
+                            <p>${item.content}</p>
+                            <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    } catch (error) {
+        console.log('Не удалось загрузить новости с сервера');
+    }
+}
+
+// Загружаем новости при старте
+document.addEventListener('DOMContentLoaded', loadNews);
+</script>
+</body>
+</html>
